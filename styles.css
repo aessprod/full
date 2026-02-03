@@ -1,0 +1,751 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-red: #8B0000;
+    --dark-red: #5C0000;
+    --blood-red: #A40000;
+    --black: #0a0a0a;
+    --dark-bg: #121212;
+    --light-text: #ffffff;
+    --gray-text: #b0b0b0;
+    --border-color: #2a2a2a;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--black);
+    color: var(--light-text);
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+/* Навигация */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background: rgba(10, 10, 10, 0.95);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.nav-left, .nav-right {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    color: var(--light-text);
+    cursor: pointer;
+    padding: 10px;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.icon-btn:hover {
+    background: var(--dark-red);
+    color: var(--light-text);
+    transform: scale(1.1);
+}
+
+/* Hero секция */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--black) 0%, var(--dark-bg) 100%);
+}
+
+.logo-container {
+    position: relative;
+    z-index: 2;
+}
+
+.logo {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(60px, 10vw, 150px);
+    letter-spacing: 8px;
+    color: var(--light-text);
+    position: relative;
+    z-index: 2;
+    animation: fadeInScale 1.5s ease-out;
+    text-shadow: 
+        0 0 20px rgba(139, 0, 0, 0.5),
+        0 0 40px rgba(139, 0, 0, 0.3),
+        0 0 60px rgba(139, 0, 0, 0.2);
+}
+
+.blood-effect {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 120%;
+    height: 120%;
+    background: radial-gradient(circle, 
+        rgba(139, 0, 0, 0.3) 0%, 
+        rgba(92, 0, 0, 0.2) 30%, 
+        rgba(164, 0, 0, 0.1) 50%,
+        transparent 70%);
+    z-index: 1;
+    animation: bloodPulse 4s ease-in-out infinite;
+    filter: blur(30px);
+    pointer-events: none;
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes bloodPulse {
+    0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.5;
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.1);
+        opacity: 0.7;
+    }
+}
+
+/* Секции продуктов */
+.products-section {
+    padding: 80px 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.section-title {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(36px, 5vw, 56px);
+    letter-spacing: 4px;
+    margin-bottom: 40px;
+    color: var(--primary-red);
+    text-align: center;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+/* Карточки товаров */
+.product-card {
+    background: var(--dark-bg);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid var(--border-color);
+    position: relative;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(139, 0, 0, 0.3);
+    border-color: var(--primary-red);
+}
+
+/* Галерея изображений */
+.product-gallery {
+    position: relative;
+    width: 100%;
+    height: 400px;
+    overflow: hidden;
+}
+
+.product-images {
+    display: flex;
+    height: 100%;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.product-image {
+    min-width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Стрелки навигации */
+.gallery-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(10, 10, 10, 0.8);
+    border: none;
+    color: var(--light-text);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: all 0.3s ease;
+    z-index: 10;
+    backdrop-filter: blur(5px);
+}
+
+.product-card:hover .gallery-nav {
+    opacity: 1;
+}
+
+.gallery-nav:hover {
+    background: var(--primary-red);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.gallery-nav.prev {
+    left: 15px;
+}
+
+.gallery-nav.next {
+    right: 15px;
+}
+
+/* Индикаторы изображений */
+.gallery-dots {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 10;
+}
+
+.gallery-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.4);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.gallery-dot.active {
+    background: var(--primary-red);
+    width: 24px;
+    border-radius: 4px;
+}
+
+/* Информация о товаре */
+.product-card-info {
+    padding: 20px;
+}
+
+.product-name {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--light-text);
+}
+
+.product-card-price {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 28px;
+    color: var(--primary-red);
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+/* Кнопка "Заказать" */
+.order-button-section {
+    display: flex;
+    justify-content: center;
+    padding: 80px 40px;
+    background: linear-gradient(180deg, var(--black) 0%, var(--dark-bg) 100%);
+}
+
+.main-order-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+    padding: 25px 60px;
+    background: linear-gradient(135deg, var(--primary-red) 0%, var(--blood-red) 100%);
+    border: 3px solid var(--primary-red);
+    border-radius: 20px;
+    color: var(--light-text);
+    font-size: 24px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(139, 0, 0, 0.4);
+}
+
+.main-order-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.6s ease;
+}
+
+.main-order-btn:hover::before {
+    left: 100%;
+}
+
+.main-order-btn:hover {
+    transform: translateY(-8px) scale(1.05);
+    box-shadow: 0 20px 50px rgba(139, 0, 0, 0.6);
+    border-color: var(--blood-red);
+}
+
+.main-order-btn:active {
+    transform: translateY(-4px) scale(1.02);
+}
+
+/* Модальные окна */
+.search-modal, .order-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    backdrop-filter: blur(10px);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+}
+
+.search-modal.active, .order-modal.active {
+    display: flex;
+}
+
+.search-content, .order-content {
+    background: var(--dark-bg);
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 600px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    animation: slideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid var(--border-color);
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.close-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: var(--black);
+    border: 1px solid var(--border-color);
+    color: var(--light-text);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+.close-btn:hover {
+    background: var(--primary-red);
+    border-color: var(--primary-red);
+    transform: rotate(90deg);
+}
+
+.order-content h2 {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 36px;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+    color: var(--primary-red);
+}
+
+.order-description {
+    color: var(--gray-text);
+    margin-bottom: 30px;
+    font-size: 14px;
+}
+
+#orderForm input,
+#orderForm select,
+#orderForm textarea {
+    width: 100%;
+    padding: 15px;
+    background: var(--black);
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    color: var(--light-text);
+    margin-bottom: 15px;
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.3s ease;
+}
+
+#orderForm input:focus,
+#orderForm select:focus,
+#orderForm textarea:focus {
+    outline: none;
+    border-color: var(--primary-red);
+    box-shadow: 0 0 0 3px rgba(139, 0, 0, 0.1);
+}
+
+#orderForm select {
+    cursor: pointer;
+}
+
+#orderForm textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.order-submit-btn {
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(135deg, var(--primary-red) 0%, var(--blood-red) 100%);
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+.order-submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(139, 0, 0, 0.4);
+}
+
+.order-submit-btn:active {
+    transform: translateY(0);
+}
+
+/* Поиск */
+.search-input {
+    width: 100%;
+    padding: 15px 20px;
+    background: var(--black);
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    color: var(--light-text);
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: var(--primary-red);
+}
+
+#searchResults {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.search-result-item {
+    display: flex;
+    gap: 15px;
+    padding: 15px;
+    background: var(--black);
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.search-result-item:hover {
+    border-color: var(--primary-red);
+    transform: translateX(5px);
+}
+
+.search-result-image {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.search-result-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.search-result-name {
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.search-result-price {
+    color: var(--primary-red);
+    font-size: 20px;
+    font-weight: 600;
+}
+
+/* Админ панель */
+.admin-panel {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    backdrop-filter: blur(10px);
+    z-index: 3000;
+    overflow-y: auto;
+    padding: 40px 20px;
+}
+
+.admin-panel.active {
+    display: block;
+}
+
+.admin-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: var(--dark-bg);
+    padding: 40px;
+    border-radius: 20px;
+    border: 1px solid var(--border-color);
+    position: relative;
+}
+
+.admin-content h2 {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 42px;
+    color: var(--primary-red);
+    margin-bottom: 30px;
+}
+
+.admin-content h3 {
+    font-size: 24px;
+    margin: 30px 0 20px;
+    color: var(--light-text);
+}
+
+.admin-btn {
+    background: var(--primary-red);
+    border: none;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+}
+
+.admin-btn:hover {
+    background: var(--blood-red);
+    transform: translateY(-2px);
+}
+
+/* Модал добавления товара */
+.product-add-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    z-index: 4000;
+    align-items: center;
+    justify-content: center;
+}
+
+.product-add-modal.active {
+    display: flex;
+}
+
+.product-add-content {
+    background: var(--dark-bg);
+    padding: 40px;
+    border-radius: 20px;
+    max-width: 600px;
+    width: 90%;
+    border: 1px solid var(--border-color);
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+}
+
+.product-add-content h2 {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 32px;
+    margin-bottom: 30px;
+    color: var(--primary-red);
+}
+
+#addProductForm input,
+#addProductForm select {
+    width: 100%;
+    padding: 15px;
+    background: var(--black);
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--light-text);
+    margin-bottom: 15px;
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+}
+
+#addProductForm input:focus,
+#addProductForm select:focus {
+    outline: none;
+    border-color: var(--primary-red);
+}
+
+.image-upload-section {
+    margin-bottom: 15px;
+}
+
+.image-upload-section label {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--gray-text);
+    font-size: 14px;
+}
+
+.admin-btn-submit {
+    width: 100%;
+    padding: 18px;
+    background: var(--primary-red);
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+}
+
+.admin-btn-submit:hover {
+    background: var(--blood-red);
+    transform: translateY(-2px);
+}
+
+.admin-login {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--primary-red);
+    border: none;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    z-index: 1500;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.admin-login:hover {
+    background: var(--blood-red);
+    transform: scale(1.05);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 15px 20px;
+    }
+    
+    .products-section {
+        padding: 60px 20px;
+    }
+    
+    .products-grid {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 20px;
+    }
+    
+    .product-gallery {
+        height: 350px;
+    }
+    
+    .search-content, .order-content {
+        padding: 30px 20px;
+    }
+    
+    .main-order-btn {
+        padding: 20px 40px;
+        font-size: 20px;
+        gap: 15px;
+    }
+    
+    .gallery-nav {
+        width: 35px;
+        height: 35px;
+    }
+    
+    .order-button-section {
+        padding: 60px 20px;
+    }
+}
+
+/* Скроллбар */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--black);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary-red);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--blood-red);
+}
